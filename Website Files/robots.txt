@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /double_joy_recipe_thankyou.html
+
+Sitemap: https://doublejoycookies.com/sitemap.xml
