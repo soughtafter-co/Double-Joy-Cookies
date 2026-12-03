@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- ============================================================
      HOLIDAY SHOP PAGE — reusable for Halloween / Thanksgiving / Christmas / etc.
-     Current state: OPEN FOR ORDERS (Halloween 2026). Customers pick quantities per
+     Current state: Christmas 2026 (dates/pickup windows must be confirmed before going live). Customers pick quantities per
      design; the page sends the cart to the checkout Worker (DJC_CHECKOUT in the
      script), which returns a Stripe Checkout URL. Prices live in that Worker
      (stripe-setup/checkout-worker.js), not on this page.
@@ -17,20 +17,20 @@
        4. Update the PRESALE_NAME constant in the <script> at the bottom
           (label for the "notify me" email list on the Presale Interest tab).
      ============================================================ -->
-<title>Halloween 2026 Cookies — Double Joy Cookies</title>
-<meta name="description" content="Limited-edition, hand-decorated Halloween sugar cookies from Double Joy Cookies. $7 each, mix and match your favorites, pickup Oct 30 or 31 in Tigard, OR.">
+<title>Christmas 2026 Cookies — Double Joy Cookies</title>
+<meta name="description" content="Limited-edition, hand-decorated Christmas sugar cookies from Double Joy Cookies: stockings, gingerbread, ornaments, and more. Pickup in Tigard, OR.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Double Joy Cookies">
-<meta property="og:title" content="Halloween 2026 Cookies — Double Joy Cookies">
-<meta property="og:description" content="Limited-edition, hand-decorated Halloween sugar cookies from Double Joy Cookies. $7 each, mix and match your favorites, pickup Oct 30 or 31 in Tigard, OR.">
+<meta property="og:title" content="Christmas 2026 Cookies — Double Joy Cookies">
+<meta property="og:description" content="Limited-edition, hand-decorated Christmas sugar cookies from Double Joy Cookies: stockings, gingerbread, ornaments, and more. Pickup in Tigard, OR.">
 <meta property="og:image" content="https://doublejoycookies.com/images/social-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:url" content="https://doublejoycookies.com/seasonal-sale.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Halloween 2026 Cookies — Double Joy Cookies">
-<meta name="twitter:description" content="Limited-edition, hand-decorated Halloween sugar cookies from Double Joy Cookies. $7 each, mix and match your favorites, pickup Oct 30 or 31 in Tigard, OR.">
+<meta name="twitter:title" content="Christmas 2026 Cookies — Double Joy Cookies">
+<meta name="twitter:description" content="Limited-edition, hand-decorated Christmas sugar cookies from Double Joy Cookies: stockings, gingerbread, ornaments, and more. Pickup in Tigard, OR.">
 <meta name="twitter:image" content="https://doublejoycookies.com/images/social-share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,12 +220,18 @@
   .stepper button:hover:not(:disabled){ background: var(--blush); border-color: var(--blush); }
   .stepper button:disabled{ opacity:.35; cursor:default; }
   .stepper .qty{ min-width:34px; text-align:center; font-family: var(--font-sans); font-weight:700; font-size:18px; }
-  .pick-card.has-qty{ outline:2.5px solid var(--blush); }
+  .pick-card:has(.has-qty){ outline:2.5px solid var(--blush); }
+  .line-top{ display:flex; align-items:center; justify-content:center; }
+  .line-row.has-label{ border-top:1px solid var(--line); }
+  .line-row.has-label .line-top{ justify-content:space-between; gap:10px; padding:0 16px; }
+  .line-row.has-label .stepper{ padding:10px 0; }
+  .line-label{ font-family: var(--font-sans); font-size:13.5px; font-weight:700; color: var(--berry); }
+  .line-row.has-qty{ background:#FFF9FC; }
   .pick-badge{ position:absolute; top:12px; left:12px; z-index:2; background:#FF1E8E; color:#fff; font-family: var(--font-sans); font-size:12.5px; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; padding:7px 15px; border-radius:20px; box-shadow: 0 4px 14px rgba(255,30,142,0.65); transform: rotate(-4deg); animation: pickBadgePulse 2.2s ease-in-out infinite; }
   @keyframes pickBadgePulse{ 0%,100%{ transform: rotate(-4deg) scale(1); } 50%{ transform: rotate(-4deg) scale(1.08); } }
   .pick-card.pick-featured{ border:4px solid #FF1E8E; box-shadow: 0 8px 26px rgba(255,30,142,0.55); }
   .pz-wrap{ padding:0 16px 14px; display:none; }
-  .pick-card.has-qty .pz-wrap{ display:block; }
+  .line-row.has-qty .pz-wrap{ display:block; }
   .pz-subrow{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-family: var(--font-sans); font-size:12.5px; font-weight:700; color: var(--berry); margin-bottom:2px; }
   .stepper-sm{ padding:0; gap:8px; }
   .stepper-sm button{ width:26px; height:26px; font-size:15px; }
@@ -266,7 +272,7 @@
     <a href="index.html">Home</a>
     <a href="double_joy_about.html">About</a>
     <a href="double_joy_pricing.html">Pricing</a>
-    <a href="seasonal-sale.html" class="current">Halloween</a>
+    <a href="seasonal-sale.html" class="current">Christmas</a>
     <a href="double_joy_recipe_shop.html">Shop My Kitchen</a>
     <a href="double_joy_faq.html">FAQ</a>
     <a href="double_joy_contact.html">Contact</a>
@@ -281,37 +287,37 @@
 <!-- ==================== HOLIDAY CONTENT — EDIT EACH TIME ==================== -->
 <div class="page-header">
   <div class="script-tag">Limited-edition</div>
-  <div class="kicker">Halloween 2026</div>
-  <h1>🎃 The Halloween Cookie Collection</h1>
+  <div class="kicker">Christmas 2026</div>
+  <h1>🎄 The Christmas Cookie Collection</h1>
   <p class="sub">Hand-decorated in small batches by Emily. Pick your favorites, mix and match as many as you like, pay securely online, and pick up locally.</p>
 </div>
 
 <div class="wrap">
   <div class="thanks-banner" id="thanksBanner">
-    <h2>🎃 Thank you! Your order is in.</h2>
+    <h2>🎄 Thank you! Your order is in.</h2>
     <p>You'll get a confirmation email from Double Joy Cookies shortly. Emily will send pickup details for the table outside her house before your pickup window. Questions? Just reply to that email.</p>
   </div>
 
   <div class="hero-photo">
-    <img src="images/presale/halloween-tray.jpg" alt="Colorful hand-decorated Halloween sugar cookies arranged together: a black cat in a pumpkin, a dino in a pumpkin, a jack-o-lantern balloon, and a ghost with a candy basket">
+    <img src="images/presale/christmas-dozen.jpg" alt="A tray of hand-decorated Christmas sugar cookies: candy cane, stocking, holly, gingerbread house and man, tree, Santa sack, Santa, ornaments, snowflake, and reindeer">
   </div>
 
   <div class="presale-card buy-card">
     <div class="preview-note"><strong>Preview mode.</strong> Orders aren't open to the public yet. Orders you place here are real and will be charged.</div>
     <div class="presale-grid">
-      <div class="presale-stat"><div class="label">Cookies</div><div class="value">$7 each</div></div>
-      <div class="presale-stat"><div class="label">Mini packs</div><div class="value">$11 · 4 minis</div></div>
+      <div class="presale-stat"><div class="label">Stockings</div><div class="value">$7 each</div></div>
+      <div class="presale-stat"><div class="label">Sets &amp; packs</div><div class="value">from $11</div></div>
       <div class="presale-stat"><div class="label">Pickup area</div><div class="value">Tigard, OR 97223</div></div>
-      <div class="presale-stat"><div class="label">Order by</div><div class="value">Fri, Oct 23</div></div>
+      <div class="presale-stat"><div class="label">Order by</div><div class="value">Wed, Dec 16</div></div>
     </div>
-    <p class="presale-note">No minimum. Order one, order a dozen, mix and match any designs. Add a name to any cookie right on its card for $0.50, choose your quantities, then check out and pick your pickup window.</p>
-    <p class="presale-note soon-note"><strong>Halloween orders open Wednesday, Sept 30!</strong> Take a peek at the cookies below, and sign up at the bottom of the page to get an email the moment orders open.</p>
-    <p class="presale-note closed-note"><strong>Halloween orders are now closed. Thank you!</strong> Sign up below to hear about the next batch.</p>
+    <p class="presale-note">No minimum. Pick any sets you like and mix and match. Add a name to any stocking right on its card for $0.50, choose your quantities, then check out and pick your pickup window.</p>
+    <p class="presale-note soon-note"><strong>Christmas orders open soon!</strong> Take a peek at the cookies below, and sign up at the bottom of the page to get an email the moment orders open.</p>
+    <p class="presale-note closed-note"><strong>Christmas orders are now closed. Thank you!</strong> Sign up below to hear about the next batch.</p>
   </div>
 
   <div class="design-section">
     <div class="eg-label">Choose your cookies</div>
-    <h2>Five Little Frights</h2>
+    <h2>Christmas Cookie Sets</h2>
     <div class="design-grid" id="singlesGrid"></div>
   </div>
 
@@ -345,22 +351,22 @@
       </svg>
     </div>
     <ul class="info-list">
-      <li><strong>Pickup:</strong> Thursday, Oct 29 from 5 to 9pm, Friday, Oct 30 from 5 to 9pm, or Saturday, Oct 31 from 8am to 12pm. You'll choose one at checkout. Pickup is from a table outside Emily's house in the 97223 area of Tigard, OR — the exact address is in your confirmation email once you order.</li>
-      <li><strong>Want a name on a cookie?</strong> Use the small counter under that design to choose how many get a name — $0.50 per cookie. Mix and match: some named, some plain, all in one order.</li>
+      <li><strong>Pickup:</strong> Tuesday, Dec 22 from 5 to 9pm, Wednesday, Dec 23 from 5 to 9pm, or Thursday, Dec 24 from 8am to 12pm. You'll choose one at checkout. Pickup is from a table outside Emily's house in the 97223 area of Tigard, OR — the exact address is in your confirmation email once you order.</li>
+      <li><strong>Want a name on a stocking?</strong> Use the small counter under that color to choose how many get a name — $0.50 per stocking. Mix and match: some named, some plain, all in one order.</li>
       <li><strong>Allergies or notes:</strong> Add them at checkout, and see the <a href="double_joy_terms.html" style="color:var(--gold); text-decoration:underline;">Terms &amp; Policies</a> for allergen info.</li>
-      <li><strong>Order by:</strong> Friday, Oct 23, or sooner if we sell out.</li>
+      <li><strong>Order by:</strong> Wednesday, Dec 16, or sooner if we sell out.</li>
     </ul>
     <div class="spell-warn">✏️ <strong>Please check your spelling!</strong> Names are piped exactly as you type them, so please double-check before you pay.</div>
   </div>
 
   <div class="how-steps">
-    <div class="how-step"><div class="step-num">1</div><h3>Pick your cookies</h3><p>Tap + on your favorites. Mix and match any designs, no minimum.</p></div>
+    <div class="how-step"><div class="step-num">1</div><h3>Pick your cookies</h3><p>Tap + on your favorites. Mix and match any sets, no minimum.</p></div>
     <div class="how-step"><div class="step-num">2</div><h3>Pay securely</h3><p>Checkout runs on Stripe, so your card details never touch this site.</p></div>
-    <div class="how-step"><div class="step-num">3</div><h3>Pick up &amp; enjoy</h3><p>Grab your cookies from the table outside Emily's house on Oct 30 or 31.</p></div>
+    <div class="how-step"><div class="step-num">3</div><h3>Pick up &amp; enjoy</h3><p>Grab your cookies from the table outside Emily's house during your pickup window.</p></div>
   </div>
 
   <div class="presale-card">
-    <p class="presale-note" style="text-align:center;">Want a heads-up before the next holiday batch (Christmas, Easter, and more)? Pop your email in and I'll let you know when it opens.</p>
+    <p class="presale-note" style="text-align:center;">Want a heads-up before the next holiday batch (Valentine's Day, Easter, and more)? Pop your email in and I'll let you know when it opens.</p>
     <form class="notify-form" onsubmit="return djcPresaleNotify(this)" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
       <input type="text" class="fn-hp" name="pn_hp" tabindex="-1" autocomplete="off">
       <input type="email" placeholder="you@email.com" required style="flex:1; min-width:200px;">
@@ -385,7 +391,7 @@
     <a href="double_joy_about.html">About</a>
     <a href="double_joy_pricing.html">Pricing</a>
     <a href="double_joy_order_form.html">Custom Order</a>
-    <a href="seasonal-sale.html">Halloween</a>
+    <a href="seasonal-sale.html">Christmas</a>
     <a href="double_joy_recipe_shop.html">Shop My Kitchen</a>
     <a href="double_joy_faq.html">FAQ</a>
     <a href="double_joy_contact.html">Contact</a>
@@ -413,62 +419,69 @@
 
 <script>
 /* ============= PRESALE SETTINGS — EDIT THESE EACH TIME ============= */
-const PRESALE_NAME = "🎃 Halloween 2026";   // shows up in the Presale Interest sheet tab so it's easy to spot
+const PRESALE_NAME = "🎄 Christmas 2026";   // shows up in the Presale Interest sheet tab so it's easy to spot
 /* ===================================================================== */
 
 const DJC_CHECKOUT = "https://doublejoy-checkout.mulhernmarketingsolutions.workers.dev/";  // Cloudflare Worker that creates the Stripe Checkout Session
-const ORDERS_OPEN  = new Date('2026-01-01T00:00:00Z');   // open now (John turned on live orders Sept 27)
-const ORDERS_CLOSE = new Date('2026-10-24T07:00:00Z');   // end of Oct 23, Pacific
+const ORDERS_OPEN  = new Date('2026-01-01T00:00:00Z');   // open now
+const ORDERS_CLOSE = new Date('2026-12-17T08:00:00Z');   // end of Wed Dec 16, Pacific (assumed; confirm with Emily)
 const DJC_PREVIEW = (new URLSearchParams(location.search).get('preview') || '');   // private early-access link
 // id must match the catalog in the checkout Worker
 const DESIGNS = [
-  { id:'purrfect-pumpkin', name:'Purrfect Pumpkin', price:7, img:'images/presale/halloween-cat-pumpkin.jpg', alt:'Black cat with pink ears peeking out of a pumpkin, decorated sugar cookie', desc:'A little black cat with pink ears, cuddled up in a plump pumpkin.' },
-  { id:'boo-loon', name:'Boo-loon', price:7, img:'images/presale/halloween-ghost-balloon.jpg', alt:'Smiling ghost holding a jack-o-lantern balloon, decorated sugar cookie', desc:'A smiley ghost floating along with a jack-o-lantern balloon.' },
-  { id:'pumpkin-rex', name:'Pumpkin Rex', price:7, img:'images/presale/halloween-dino-pumpkin.jpg', alt:'Green dinosaur hugging a pumpkin, decorated sugar cookie', desc:'A sweet green dino hugging his very own pumpkin.' },
-  { id:'ghost-basket', name:'Ghost Treat Basket', price:7, img:'images/presale/halloween-ghost-basket.jpg', alt:'Ghost holding a trick-or-treat basket, decorated sugar cookie', desc:'A sweet ghost with a trick-or-treat basket.' },
-  { id:'ghost-basket-cat', name:'Ghost Cat Treat Basket', price:7, img:'images/presale/halloween-ghost-candy.jpg', alt:'Ghost dressed as a cat holding a trick-or-treat basket, decorated sugar cookie', desc:'A sweet ghost dressed up as a kitty with a trick-or-treat basket.' }
+  { id:'stocking', name:'Have Yourself a Merry Little Stocking', price:7, unit:' each', names:true, img:'images/presale/christmas-stockings.jpg', alt:'Three plaid Christmas stocking sugar cookies in green, red, and pink, each with a name on the cuff', desc:'A hand-decorated plaid stocking, with a bow and a little pom-pom. Pick your color, and add a name for $0.50.',
+    variants:[ { id:'stocking-green', label:'Green' }, { id:'stocking-red', label:'Red' }, { id:'stocking-pink', label:'Pink' } ] },
+  { id:'nativity', name:'A Thrill of Hope', price:14, unit:' per set', img:'images/presale/christmas-nativity.jpg', alt:'Two sugar cookies: a navy nativity scene with a gold star, and a tan cookie that reads the weary world rejoices', desc:'2 medium cookies: a nativity scene and "the weary world rejoices."' },
+  { id:'merry-dozen', name:'A Very Merry Dozen', price:50, unit:' per dozen', img:'images/presale/christmas-dozen.jpg', alt:'Twelve small Christmas sugar cookies: candy cane, stocking, holly, gingerbread house and man, tree, Santa sack, Santa, ornaments, snowflake, and reindeer', desc:'12 small cookies, an assortment of Christmas favorites: Santa, reindeer, snowflake, gingerbread, and more.' }
 ];
 
 const MINIS = [
-  { id:'bag-of-boos', name:'Bag of Boos', price:11, img:'images/presale/halloween-mini-boos.jpg', alt:'Four mini ghost cookies in a gift bag', desc:'4 mini ghost cookies, now on our new chocolate sugar cookie base.', badge:'✨ New Flavor' },
-  { id:'boo-bag', name:'Boo! Bag', price:11, img:'images/presale/halloween-mini-trick.jpg', alt:'Mini cookies spelling BOO in a gift bag', desc:'4 mini cookies that spell BOO.' },
-  { id:'trick-or-treat-mini', name:'Trick or Treat Mini', price:11, img:'images/presale/halloween-mini-boobag.jpg', alt:'Assorted mini Halloween cookies in a gift bag', desc:'4 mini Halloween cookies.' }
+  { id:'gingerbread-lane', name:'Gingerbread Lane', price:11, unit:' per pack', img:'images/presale/christmas-gingerbread.jpg', alt:'Four mini cookies: a candy cane, two gingerbread men, and a gingerbread house', desc:'4 mini cookies: a candy cane, two gingerbread men, and a gingerbread house. Choose your cookie flavor.',
+    variants:[ { id:'gingerbread-lane-ginger', label:'Gingerbread sugar cookie' }, { id:'gingerbread-lane-vanilla', label:'Classic vanilla almond' } ] },
+  { id:'ornament-set', name:'Sugar & Shine Ornament Set', price:11, unit:' per pack', img:'images/presale/christmas-ornaments.jpg', alt:'Four ornament sugar cookies: green knit pattern, red polka dot, pink merry and bright, and blue plaid', desc:'4 mini ornament cookies in green, red, pink, and plaid, with gold toppers.' }
 ];
+// every orderable line (a card with variants has one line per variant)
+const djcLines = (d) => d.variants ? d.variants.map(v => ({ id:v.id, label:v.label, name:d.name + ' (' + v.label + ')', price:d.price, names:!!d.names })) : [{ id:d.id, label:'', name:d.name, price:d.price, names:!!d.names }];
+const ALL_LINES = DESIGNS.concat(MINIS).flatMap(djcLines);
 const PERSONALIZE_FEE = 0.5; // per cookie, singles only — keep in sync with the Worker's NAME_FEE_CENTS
 const djcQty = {};
 const djcNamedQty = {};
 
 function djcBuildCards(){
-  const build = (list, gridId, isMini) => {
+  const build = (list, gridId) => {
     const grid = document.getElementById(gridId);
     grid.innerHTML = list.map(d => `
-      <div class="pick-card${d.badge ? ' pick-featured' : ''}" id="card-${d.id}">
-        <img src="${d.img}" alt="${d.alt}" loading="lazy" id="img-${d.id}">
-        ${d.badge ? `<div class="pick-badge">${d.badge}</div>` : ''}
-        <div class="dc-body"><h3 class="dc-name">${d.name}</h3><p class="dc-desc">${d.desc}</p><div class="dc-price">$${d.price}${isMini ? ' per pack' : ' each'}</div></div>
-        <div class="stepper">
-          <button type="button" aria-label="Fewer ${d.name}" onclick="djcStep('${d.id}',-1)" id="minus-${d.id}" disabled>−</button>
-          <span class="qty" id="qty-${d.id}">0</span>
-          <button type="button" aria-label="More ${d.name}" onclick="djcStep('${d.id}',1)">+</button>
-        </div>
-        ${isMini ? '' : `
-        <div class="pz-wrap" id="pzwrap-${d.id}">
-          <div class="pz-subrow">
-            <span class="pz-sublabel">Add a name to</span>
-            <div class="stepper stepper-sm">
-              <button type="button" aria-label="Fewer named ${d.name}" onclick="djcNameStep('${d.id}',-1)" id="nminus-${d.id}" disabled>−</button>
-              <span class="qty" id="nqty-${d.id}">0</span>
-              <button type="button" aria-label="More named ${d.name}" onclick="djcNameStep('${d.id}',1)" id="nplus-${d.id}" disabled>+</button>
+      <div class="pick-card" id="pcard-${d.id}">
+        <img src="${d.img}" alt="${d.alt}" loading="lazy">
+        <div class="dc-body"><h3 class="dc-name">${d.name}</h3><p class="dc-desc">${d.desc}</p><div class="dc-price">$${d.price}${d.unit}</div></div>
+        ${djcLines(d).map(l => `
+        <div class="line-row${l.label ? ' has-label' : ''}" id="card-${l.id}">
+          <div class="line-top">
+            ${l.label ? `<span class="line-label">${l.label}</span>` : ''}
+            <div class="stepper">
+              <button type="button" aria-label="Fewer ${l.name}" onclick="djcStep('${l.id}',-1)" id="minus-${l.id}" disabled>−</button>
+              <span class="qty" id="qty-${l.id}">0</span>
+              <button type="button" aria-label="More ${l.name}" onclick="djcStep('${l.id}',1)">+</button>
             </div>
-            <span class="pz-sublabel">of these ($${PERSONALIZE_FEE.toFixed(2)} each)</span>
           </div>
-          <div class="pz-names" id="pznames-${d.id}" style="display:none;"></div>
-          <div class="pz-hint" id="pzhint-${d.id}" style="display:none;">Please double-check spelling — it goes right on the cookie!</div>
-        </div>`}
+          ${l.names ? `
+          <div class="pz-wrap" id="pzwrap-${l.id}">
+            <div class="pz-subrow">
+              <span class="pz-sublabel">Add a name to</span>
+              <div class="stepper stepper-sm">
+                <button type="button" aria-label="Fewer named ${l.name}" onclick="djcNameStep('${l.id}',-1)" id="nminus-${l.id}" disabled>−</button>
+                <span class="qty" id="nqty-${l.id}">0</span>
+                <button type="button" aria-label="More named ${l.name}" onclick="djcNameStep('${l.id}',1)" id="nplus-${l.id}" disabled>+</button>
+              </div>
+              <span class="pz-sublabel">of these ($${PERSONALIZE_FEE.toFixed(2)} each)</span>
+            </div>
+            <div class="pz-names" id="pznames-${l.id}" style="display:none;"></div>
+            <div class="pz-hint" id="pzhint-${l.id}" style="display:none;">Please double-check spelling — it goes right on the cookie!</div>
+          </div>` : ''}
+        </div>`).join('')}
       </div>`).join('');
   };
-  build(DESIGNS, 'singlesGrid', false);
-  build(MINIS, 'minisGrid', true);
+  build(DESIGNS, 'singlesGrid');
+  build(MINIS, 'minisGrid');
 }
 
 function djcStep(id, delta){
@@ -532,7 +545,7 @@ function djcRenderNameFields(id, n){
 
 function djcUpdateBar(){
   let items = 0, total = 0;
-  DESIGNS.concat(MINIS).forEach(d => {
+  ALL_LINES.forEach(d => {
     const q = djcQty[d.id]||0;
     const named = djcNamedQty[d.id]||0;
     items += q;
@@ -545,9 +558,9 @@ function djcUpdateBar(){
 
 async function djcCheckout(){
   const btn = document.getElementById('obBtn');
-  const picked = DESIGNS.concat(MINIS).filter(d => (djcQty[d.id]||0) > 0);
+  const picked = ALL_LINES.filter(d => (djcQty[d.id]||0) > 0);
   // Each design can send up to two line items: the plain (unnamed) cookies and the named ones,
-  // so a customer can mix, e.g. one named Purrfect Pumpkin and one plain in the same order.
+  // so a customer can mix, e.g. one named green stocking and one plain in the same order.
   const items = [];
   for(const d of picked){
     const qty = djcQty[d.id];
@@ -643,7 +656,7 @@ function djcPresaleNotify(form){
     }).catch(()=>{});
   }
   form.style.display = 'none';
-  note.textContent = "🎃 You're on the list! I'll email you the moment the presale opens.";
+  note.textContent = "🎄 You're on the list! I'll email you the moment the presale opens.";
   note.classList.add('show');
   return false;
 }

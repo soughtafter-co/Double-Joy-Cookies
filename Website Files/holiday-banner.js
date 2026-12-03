@@ -1,10 +1,10 @@
 /* Sitewide holiday announcement bar.
-   - Auto-hides after ORDERS_CLOSE (end of Oct 23, Pacific).
+   - Auto-hides after ORDERS_CLOSE (end of Dec 16, Pacific, assumed).
    - To change the promo: edit the text/link below.
    - To turn it off early: empty this file (or delete the <script src="holiday-banner.js"> tags). */
 (function () {
-  var ORDERS_OPEN = new Date('2026-01-01T00:00:00Z'); // open now (John turned on live orders Sept 27)
-  var ORDERS_CLOSE = new Date('2026-10-24T07:00:00Z');
+  var ORDERS_OPEN = new Date('2026-01-01T00:00:00Z'); // open now
+  var ORDERS_CLOSE = new Date('2026-12-17T08:00:00Z');
   if (new Date() >= ORDERS_CLOSE) return;
   if (/seasonal-sale/.test(location.pathname)) return;   // already on the shop page
   var nav = document.querySelector('.nav-bar');
@@ -22,9 +22,9 @@
   var bar = document.createElement('div');
   bar.className = 'holiday-bar';
   bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Halloween announcement');
+  bar.setAttribute('aria-label', 'Christmas announcement');
   var soon = new Date() < ORDERS_OPEN;
-  bar.innerHTML = (soon ? '🎃 Halloween cookies open Sept 30! <a href="seasonal-sale.html">Get notified</a>' : '🎃 Halloween cookies are open! $7 each, order by Oct 23. <a href="seasonal-sale.html">Shop now</a>') +
+  bar.innerHTML = (soon ? '🎄 Christmas cookies open soon! <a href="seasonal-sale.html">Get notified</a>' : '🎄 Christmas cookies are open! Order by Dec 16. <a href="seasonal-sale.html">Shop now</a>') +
     '<button type="button" class="hb-x" aria-label="Dismiss">×</button>';
   nav.insertBefore(bar, nav.firstChild);
 
